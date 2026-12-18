@@ -3,67 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BVONA FORTVNA · The Holiday Offer · чотири варіанти</title>
+<title>BVONA FORTVNA · The Holiday Offer · чотири головні кадри</title>
 <style>
-  :root { --scale: 0.5; }
   * { box-sizing: border-box; }
   body { margin:0; background:#5a5a5a; font-family:Arial,Helvetica,sans-serif; color:#fff; }
-  header { padding:18px 24px; background:#2b2b2b; position:sticky; top:0; z-index:5;
-           display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
-  h1 { margin:0; font-size:14px; font-weight:700; letter-spacing:1px; }
-  .zoom { display:flex; gap:6px; align-items:center; font-size:12px; color:#bbb; }
-  .zoom button { font:inherit; font-size:12px; padding:5px 12px; border:1px solid #666;
+  header { padding:16px 22px; background:#2b2b2b; position:sticky; top:0; z-index:5;
+           display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:13px; font-weight:700; letter-spacing:1px; }
+  .note { font-size:11px; color:#aaa; }
+  .ctrl { display:flex; gap:6px; align-items:center; font-size:11px; color:#bbb; }
+  .ctrl button { font:inherit; font-size:11px; padding:5px 11px; border:1px solid #666;
                  background:#3a3a3a; color:#eee; cursor:pointer; }
-  .zoom button.on { background:#eee; color:#111; border-color:#eee; }
-  .row { display:flex; align-items:flex-start; gap:18px; padding:22px; overflow-x:auto; }
+  .ctrl button.on { background:#eee; color:#111; border-color:#eee; }
+  .row { display:flex; align-items:flex-start; gap:26px; padding:22px; overflow-x:auto; }
   .col { flex:0 0 auto; }
-  .cap { padding:0 0 10px; }
-  .cap b { font-size:13px; letter-spacing:1px; }
-  .cap span { display:block; font-size:11px; color:#d2d2d2; margin-top:4px; max-width:34ch; line-height:1.5; }
+  .cap b { font-size:12px; letter-spacing:1px; }
+  .cap span { display:block; font-size:11px; color:#d8d8d8; margin-top:3px; max-width:40ch; line-height:1.5; }
   .cap a { font-size:11px; color:#ffd479; }
-  .frame { width:600px; height:1900px; background:#fff; border:0;
-           transform-origin: top left; }
-  .holder { overflow:hidden; }
+  .pair { display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .dev { font-size:10px; color:#bbb; letter-spacing:1px; padding-bottom:5px; }
+  .holder { overflow:hidden; background:#fff; }
+  iframe { border:0; transform-origin: top left; background:#fff; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>THE HOLIDAY OFFER · 4 ВАРІАНТИ</h1>
-  <div class="zoom">
+  <h1>THE HOLIDAY OFFER · 4 ГОЛОВНІ КАДРИ</h1>
+  <span class="note">дизайн однаковий, різний тільки перший кадр</span>
+  <div class="ctrl">
     масштаб
-    <button data-s="0.35">35%</button>
-    <button data-s="0.5" class="on">50%</button>
-    <button data-s="0.75">75%</button>
+    <button data-s="0.3">30%</button>
+    <button data-s="0.4" class="on">40%</button>
+    <button data-s="0.6">60%</button>
     <button data-s="1">100%</button>
+  </div>
+  <div class="ctrl">
+    <button data-m="both" class="on">комп і телефон</button>
+    <button data-m="desk">тільки комп</button>
   </div>
 </header>
 
 <div class="row" id="row">
-  <div class="col" data-file="a.html" data-name="A · EDITORIAL" data-note="Білий лист, теплі сірі панелі, чорна кнопка. Нинішній варіант."></div>
-  <div class="col" data-file="b.html" data-name="B · NOTTE" data-note="Темний лист, золота кнопка, світлий логотип. Вечір і клуб."></div>
-  <div class="col" data-file="c.html" data-name="C · RUBINO" data-note="Білий лист, рубінові панелі й кнопка. Найсвятковіший."></div>
-  <div class="col" data-file="d.html" data-name="D · MINIMALE" data-note="Все по центру, фото на всю ширину, контурна кнопка, багато повітря."></div>
+  <div class="col" data-file="a.html" data-name="A" data-note="Модель у кріслі, червоний і синій клатчі в руках"></div>
+  <div class="col" data-file="b.html" data-name="B" data-note="Крупний портрет, обидва клатчі, бордова портьєра"></div>
+  <div class="col" data-file="c.html" data-name="C" data-note="Модель у пів оберта, клатчі один над одним"></div>
+  <div class="col" data-file="d.html" data-name="D" data-note="Кадр без обличчя, обидві сумки крупним планом"></div>
 </div>
 
 <script>
-  var scale = 0.5;
+  var scale = 0.4, mode = 'both';
+  var DW = 600, DH = 2000, MW = 390, MH = 2900;
+
+  function pane(file, w, h, label) {
+    return '<div><div class="dev">' + label + '</div>' +
+      '<div class="holder" style="width:' + Math.round(w * scale) + 'px; height:' + Math.round(h * scale) + 'px;">' +
+      '<iframe src="' + file + '" style="width:' + w + 'px; height:' + h + 'px; transform:scale(' + scale + ');"></iframe>' +
+      '</div></div>';
+  }
+
   function render() {
     document.querySelectorAll('#row .col').forEach(function (col) {
       var f = col.dataset.file;
+      var panes = pane(f, DW, DH, 'КОМП 600');
+      if (mode === 'both') panes += pane(f, MW, MH, 'ТЕЛЕФОН 390');
       col.innerHTML =
-        '<div class="cap"><b>' + col.dataset.name + '</b>' +
+        '<div class="cap"><b>ВАРІАНТ ' + col.dataset.name + '</b>' +
         '<span>' + col.dataset.note + '</span>' +
         '<a href="' + f + '" target="_blank">відкрити окремо</a></div>' +
-        '<div class="holder" style="width:' + (600 * scale) + 'px; height:' + (1900 * scale) + 'px;">' +
-        '<iframe class="frame" src="' + f + '" style="transform:scale(' + scale + ');"></iframe></div>';
+        '<div class="pair">' + panes + '</div>';
     });
   }
-  document.querySelectorAll('.zoom button').forEach(function (b) {
+
+  document.querySelectorAll('.ctrl button').forEach(function (b) {
     b.addEventListener('click', function () {
-      document.querySelectorAll('.zoom button').forEach(function (x) { x.classList.remove('on'); });
+      var group = b.parentNode;
+      group.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
-      scale = parseFloat(b.dataset.s);
+      if (b.dataset.s) scale = parseFloat(b.dataset.s);
+      if (b.dataset.m) mode = b.dataset.m;
       render();
     });
   });
