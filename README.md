@@ -7,6 +7,12 @@ html листа і всі його зображення поруч.
 
 - `holiday-offer/` — The Holiday Offer, святкова кампанія
 
+### holiday-offer
+
+- `index.html` — чотири варіанти поруч, з масштабом
+- `a.html` Editorial, `b.html` Notte, `c.html` Rubino, `d.html` Minimale
+- `images/` — спільні зображення для всіх варіантів, у кожного свій головний кадр
+
 ## Як дивитись
 
 Відкрити файл на GitHub, скопіювати адресу і підставити її на raw.githack.com,
