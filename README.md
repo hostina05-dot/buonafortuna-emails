@@ -9,9 +9,9 @@ html листа і всі його зображення поруч.
 
 ### holiday-offer
 
-- `index.html` — чотири варіанти поруч, з масштабом
-- `a.html` Editorial, `b.html` Notte, `c.html` Rubino, `d.html` Minimale
-- `images/` — спільні зображення для всіх варіантів, у кожного свій головний кадр
+- `index.html` — лист
+- `images/` — зображення листа
+
 
 ## Як дивитись
 
