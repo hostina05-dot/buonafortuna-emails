@@ -39,7 +39,8 @@ Shopify admin, Apps, Messaging (formerly Shopify Email), Create campaign,
 Either paste the contents of the HTML file, or click Import and select the file.
 
 ## 6. Send a test
-Send a test to yakoovenko@gmail.com and open it on a phone and on a laptop.
+Send a test to any of your own email addresses before the campaign goes out to the list.
+Open it on a phone and on a laptop.
 
 Check: the bar at the top, the logo, the main photo, both editorial blocks,
 the three product tiles with the animated charm, and the footer.
