@@ -24,9 +24,15 @@ If it does not, open Files, copy the real URL of any uploaded image, and replace
 the part before the filename everywhere in the HTML. It is one find and replace.
 
 ## 3. Add the postal address
-Open the HTML and find `[ПОШТОВА АДРЕСА]`. Replace it with the real company
-postal address. Canadian anti-spam law requires a physical address in every
-marketing email, so the campaign should not go out without it.
+In the footer of the HTML there is a placeholder: `[POSTAL ADDRESS]`.
+
+Search the file for that text and replace it with the real company postal
+address, keeping the rest of the line. The finished line should read like
+`BVONA FORTVNA, 123 Example Street, Toronto ON M5V 1A1, Canada`.
+
+Delete the square brackets as well. Canadian anti-spam law requires a physical
+address in every marketing email, so the campaign should not go out while the
+placeholder is still there.
 
 ## 4. Confirm the end date
 The email says **Offer ends December 31**. Change the date in the HTML if the
